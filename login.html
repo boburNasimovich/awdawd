@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ro'yxatdan o'tish — LUXORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="auth-body">
+<div class="auth-wrap">
+  <div class="auth-left">
+    <a href="index.html" class="logo">LUX<span>ORA</span></a>
+    <h1>Xush kelibsiz</h1>
+    <p>Premium onlayn do'konga kirish uchun ro'yxatdan o'ting yoki tizimga kiring.</p>
+    <ul class="auth-bullets">
+      <li>✓ Eksklyuziv chegirmalar</li>
+      <li>✓ Tez buyurtma berish</li>
+      <li>✓ Buyurtmalar tarixi</li>
+    </ul>
+  </div>
+  <div class="auth-right">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="register">Ro'yxatdan o'tish</button>
+      <button class="auth-tab" data-tab="login">Kirish</button>
+    </div>
+
+    <form id="registerForm" class="auth-form active">
+      <label>Ism familiya<input name="name" required placeholder="Ali Valiyev"></label>
+      <label>Telefon raqam<input name="phone" required placeholder="+998901234567" pattern="^\+?\d{9,15}$"></label>
+      <button class="btn-primary" type="submit">Ro'yxatdan o'tish</button>
+      <p class="auth-foot">Hisobingiz bormi? <a href="#" data-switch="login">Kirish</a></p>
+    </form>
+
+    <form id="loginForm" class="auth-form">
+      <label>Telefon raqam<input name="phone" required placeholder="+998901234567"></label>
+      <button class="btn-primary" type="submit">Kirish</button>
+      <p class="auth-foot">Hisobingiz yo'qmi? <a href="#" data-switch="register">Ro'yxatdan o'ting</a></p>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="db.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

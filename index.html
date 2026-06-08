@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHINMARKET — Premium Onlayn Do'kon</title>
+  <meta name="description"
+    content="CHINMARKET — eng sara mahsulotlar onlayn do'koni. Tez yetkazib berish, sifatli xizmat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">CHIN<span>MARKET</span></a>
+      <nav class="nav-links">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#contact">Aloqa</a>
+      </nav>
+      <div class="nav-actions">
+        <span id="userBadge" class="user-badge"></span>
+        <button class="icon-btn" id="cartBtn" title="Savat">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="ghost-btn" id="logoutBtn">Chiqish</button>
+      </div>
+    </div>
+  </header>
+  <section id="products" class="products-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Mahsulotlar</h2>
+        </div>
+        <div class="search-wrapper">
+          <input type="text" id="searchProduct" placeholder="Mahsulot nomini yoki tavsifini yozing..."
+            class="main-search-input">
+        </div>
+        <div class="filter-bar" id="filterBar"></div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="container about-inner">
+      <div>
+        <span class="eyebrow">Biz haqimizda</span>
+        <h2>Sifat — bizning birinchi qoidamiz</h2>
+        <p>CHINMARKET — premium onlayn do'kon. Biz har bir mahsulotni qattiq nazoratdan o'tkazamiz va faqat eng sara
+          namunalarni mijozlarimizga yetkazamiz. Sizning ishonchingiz — bizning eng katta yutug'imiz.</p>
+        <ul class="check-list">
+          <li>✓ 100% original mahsulot kafolati</li>
+          <li>✓ 24/7 mijozlarga yordam</li>
+          <li>✓ Butun Chinobod bo'ylab yetkazib berish</li>
+          <li>✓ Qulay to'lov tizimi</li>
+        </ul>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="ac-icon">🏆</div>
+          <h4>Premium</h4>
+          <p>Tanlangan brendlar</p>
+        </div>
+        <div class="about-card">
+          <div class="ac-icon">⚡</div>
+          <h4>Tezkor</h4>
+          <p>24 soat ichida</p>
+        </div>
+        <div class="about-card">
+          <div class="ac-icon">🛡️</div>
+          <h4>Kafolat</h4>
+          <p>Qaytarib berish</p>
+        </div>
+        <div class="about-card">
+          <div class="ac-icon">💬</div>
+          <h4>Qo'llab-quvvatlash</h4>
+          <p>Doim onlayn</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <a href="index.html" class="logo">CHIN<span>MARKET</span></a>
+        <p class="muted">Premium onlayn do'kon — <br>sifatli mahsulotlar, qulay narxlar.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Aloqa</h5>
+        <p class="muted">👤 Operator 24/7 onlayn</p>
+        <a class="muted" href="tel:+998200004489">📞 +998 20 000 44 89</a>
+      </div>
+      <div class="footer-col">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3656.1465179217194!2d71.96656102436562!3d40.88522968264804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sru!2s!4v1780914662784!5m2!1sru!2s"
+          width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 CHINMARKET. Barcha huquqlar himoyalangan.</span>
+        <span>Created by <a href="https://boburnasimovich.uz" target="_blank" rel="noopener noreferrer">Bobur
+            Nasimovich</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-body product-modal-body">
+      <button class="modal-close" data-close>✕</button>
+      <div class="pm-grid" id="pmGrid"></div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cartModal">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-body cart-modal-body">
+      <button class="modal-close" data-close>✕</button>
+      <h3>Sizning savatingiz</h3>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div class="cart-total">Jami: <span id="cartTotal">0</span> so'm</div>
+        <button class="btn-primary" id="checkoutBtn">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-body checkout-modal-body">
+      <button class="modal-close" data-close>✕</button>
+      <h3>Buyurtma rasmiylashtirish</h3>
+      <form id="checkoutForm" class="form-grid">
+        <label>Ism familiya<input name="name" required></label>
+        <label>Telefon raqam<input name="phone" required placeholder="+998 __ ___ __ __"></label>
+        <label class="full">Yetkazib berish manzili<textarea name="address" required rows="3"></textarea></label>
+        <label class="full">Qo'shimcha izoh<textarea name="comment" rows="2"></textarea></label>
+        <button class="btn-primary full" type="submit">Buyurtmani yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="db.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
